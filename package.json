@@ -1,0 +1,17 @@
+{
+  "name": "recipe-finder",
+  "version": "1.0.0",
+  "description": "A simple recipe search and management tool",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server .",
+    "dev": "live-server ."
+  },
+  "keywords": ["recipe", "food", "search", "cooking"],
+  "author": "montague07",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  }
+}
