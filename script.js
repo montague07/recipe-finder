@@ -56,6 +56,7 @@ const searchBtn = document.getElementById('searchBtn');
 const recipeResults = document.getElementById('recipeResults');
 const allTab = document.getElementById('allTab');
 const favoritesTab = document.getElementById('favoritesTab');
+const difficultyFilter = document.getElementById('difficultyFilter');
 
 // Favorites management
 let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
@@ -67,17 +68,23 @@ function searchRecipes(query) {
         ? recipes.filter(recipe => favorites.includes(recipe.id))
         : recipes;
 
-    if (!query.trim()) {
-        displayRecipes(recipesToSearch);
-        return;
+    let filteredRecipes = recipesToSearch;
+
+    // Apply difficulty filter
+    const difficulty = difficultyFilter.value;
+    if (difficulty) {
+        filteredRecipes = filteredRecipes.filter(recipe => recipe.difficulty === difficulty);
     }
 
-    const filteredRecipes = recipesToSearch.filter(recipe =>
-        recipe.title.toLowerCase().includes(query.toLowerCase()) ||
-        recipe.ingredients.some(ingredient =>
-            ingredient.toLowerCase().includes(query.toLowerCase())
-        )
-    );
+    // Apply search query
+    if (query && query.trim()) {
+        filteredRecipes = filteredRecipes.filter(recipe =>
+            recipe.title.toLowerCase().includes(query.toLowerCase()) ||
+            recipe.ingredients.some(ingredient =>
+                ingredient.toLowerCase().includes(query.toLowerCase())
+            )
+        );
+    }
 
     displayRecipes(filteredRecipes);
 }
@@ -148,6 +155,7 @@ function showAllRecipes() {
     allTab.classList.add('active');
     favoritesTab.classList.remove('active');
     searchInput.value = '';
+    difficultyFilter.value = '';
     displayAllRecipes();
 }
 
@@ -157,6 +165,7 @@ function showFavorites() {
     favoritesTab.classList.add('active');
     allTab.classList.remove('active');
     searchInput.value = '';
+    difficultyFilter.value = '';
 
     const favoriteRecipes = recipes.filter(recipe => favorites.includes(recipe.id));
     displayRecipes(favoriteRecipes);
@@ -175,6 +184,10 @@ searchInput.addEventListener('keypress', (e) => {
 
 allTab.addEventListener('click', showAllRecipes);
 favoritesTab.addEventListener('click', showFavorites);
+
+difficultyFilter.addEventListener('change', () => {
+    searchRecipes(searchInput.value);
+});
 
 // Load all recipes on page load
 document.addEventListener('DOMContentLoaded', () => {
