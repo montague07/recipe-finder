@@ -198,6 +198,11 @@ main {
     .search-container {
         flex-direction: column;
         max-width: 100%;
+        gap: 0.5rem;
+    }
+
+    #difficultyFilter {
+        min-width: 100%;
     }
 
     .filter-tabs {
